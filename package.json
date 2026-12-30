@@ -12,25 +12,16 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@ai-sdk/google": "^1.2.19",
-    "@ai-sdk/react": "^1.2.12",
-    "@google/genai": "^1.7.0",
-    "@pinecone-database/pinecone": "^6.1.1",
-    "ai": "^4.3.16",
     "framer-motion": "^11.0.8",
     "next": "14.1.0",
-    "next-themes": "^0.2.1",
     "react": "^18",
     "react-dom": "^18",
-    "react-icons": "^5.0.1",
-    "react-scroll": "^1.9.0",
-    "typed.js": "^2.1.0"
+    "react-icons": "^5.0.1"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "@types/react-scroll": "^1.8.10",
     "autoprefixer": "^10.0.1",
     "eslint": "^8",
     "eslint-config-next": "14.1.0",

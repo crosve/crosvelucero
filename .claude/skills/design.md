@@ -1,162 +1,139 @@
-# Design Skill — Portfolio Visual System
+# Design Skill — "Night Line" Visual System
 
-Use this skill whenever making any UI change to the portfolio — new sections, updated components, layout tweaks, or visual polish. It documents the design language so updates stay consistent.
+Use this whenever making a UI change to the portfolio: new sections, component updates, layout tweaks, or visual polish. It documents the design language so updates stay consistent.
+
+Mockups live on the "Portfolio dark redesign" design canvas (Homepage, Accent colors, Logos pages).
 
 ---
 
 ## Aesthetic direction
 
-Aged paper / old notebook. The site should feel like flipping through someone's well-worn journal — warm parchment tones, sepia ink, coffee stains, serif typography, and gentle page-lift animations as sections come into view. **No dark mode. No blue accents. No sans-serif.**
+A dark, editorial single-page site with a New York subway theme. Warm near-black background, cream ink, **no color accent** ("Bone & Ink"). Personality comes from a few deliberate motifs, not decoration:
+
+- **Route stops**: sections are numbered stops (1 About, 2 Experience, 3 Projects, 4 Contact); the experience timeline is drawn as a subway line.
+- **Field notes**: a slightly tilted card with notebook ruling in the hero (a nod to the old notebook site).
+- **The motto**: "One percent better, every day" shown as `1.01³⁶⁵ ≈ 37.8`.
+- **Night Skyline logo**: crescent-moon C + skyscraper L (`components/Logo.tsx`).
+
+Keep it simple: one accent, generous spacing, hairline borders, no gradients or glows.
 
 ---
 
-## Color palette
+## Color tokens (`tailwind.config.ts`)
 
-| Role | Tailwind token | Hex |
+| Token | Hex | Use |
 |---|---|---|
-| Background | `bg-parchment` | `#EDE0C4` |
-| Primary text | `text-sepia` | `#2C1A0E` |
-| Muted text | `text-sepia-muted` | `#6B5042` |
-| Accent (coffee) | `text-coffee` | `#8B6344` |
-| Light accent | `text-coffee-light` | `#C4A882` |
+| `ink` | `#0F0E0C` | Page background |
+| `ink-alt` | `#131210` | Alternate section background (Route, Contact, Footer) |
+| `surface` | `#171512` | Cards (featured projects, field notes) |
+| `raised` | `#1E1B17` | Skill chips, image placeholders |
+| `rule` | `#221F1A` | Notebook ruling lines |
+| `line` | `#2E2A24` | Borders, dividers |
+| `line-strong` | `#3A352D` | Secondary button border |
+| `cream` | `#EEE7DA` | Primary text, headings (15.7:1) |
+| `cream-soft` | `#D9D1C3` | Skill chip text |
+| `muted` | `#B3AA9B` | Body copy (8.4:1) |
+| `subtle` | `#8A8274` | Labels, dates, meta (5.1:1 — smallest allowed text color) |
+| `faint` | `#5E574B` | Decorative bullets only — **never for text** |
+| `accent` | `#EEE7DA` | CTAs, stop markers, badges, company names |
 
-Background also has fixed coffee-stain radial gradients + SVG fractal noise at 4.5% opacity (defined in `globals.css` on `body` — do not override).
-
-**Inline styles for borders/backgrounds:** Since opacity variants of custom colors require inline style, use `style={{ borderColor: "rgba(44, 26, 14, 0.18)" }}` rather than Tailwind opacity modifiers on custom tokens.
-
----
-
-## Typography
-
-- **Fonts**: Playfair Display (headings/labels) loaded via `@import` in `globals.css`, Lora (body) — both from Google Fonts.
-- **Tailwind class**: `font-display` → Playfair Display, `font-body` → Lora
-- **Section headings**: `font-display text-3xl font-bold text-sepia`
-- **Sub-headings**: `font-display text-xl font-semibold text-sepia`
-- **Italic accents**: `font-display italic text-coffee` (company names, taglines)
-- **Body copy**: `font-body text-sepia/70 leading-relaxed text-sm md:text-base`
-- **Labels/nav**: `font-display text-xs tracking-[0.35em] uppercase text-coffee`
-- **Never use sans-serif.** Everything is serif.
+`accent` currently equals `cream` on purpose. To recolor the site's accent, change only the `accent` token; every CTA, stop marker, badge and accented word follows. Any new accent must keep ≥ 4.5:1 against `ink` and with `ink` text on top.
 
 ---
 
-## Section structure
+## Typography (loaded with `next/font` in `app/layout.tsx`)
 
-Each section lives inside a `<NotebookPage>` wrapper (from `components/NotebookPage.tsx`). The wrapper:
-- Animates in with a slight rotation (`rotate: -0.5° → 0°`) as it enters the viewport
-- Has ruled horizontal lines (CSS `repeating-linear-gradient`) at very low opacity
-- Has a left margin line (decorative vertical rule at `left-12`)
-- Has a subtle parchment-on-parchment box-shadow
+| Class | Font | Use |
+|---|---|---|
+| `font-display` | Playfair Display 500–700 (+ italic) | Name, section titles, project names, company names (italic) |
+| `font-sans` (default) | Inter | Body copy, roles, buttons |
+| `font-mono` | JetBrains Mono 400–700 | Nav links, labels, dates, tags, footer |
 
-`<SectionDivider />` (also from `NotebookPage.tsx`) separates sections in `page.tsx` with `─── · · · ───`.
-
-Section `id` attributes must stay intact — they are NavBar scroll targets.
-
----
-
-## Section heading pattern
-
-```tsx
-<h2 className="font-display text-3xl font-bold text-sepia mb-2">
-  Title
-  <hr className="w-8 h-0.5 mt-3 bg-coffee/50 border-0" />
-</h2>
-```
+Patterns:
+- **Section title**: use `<SectionHeading number label title />` — mono label with a numbered accent circle + Playfair `h2` at `clamp(36px,4.5vw,52px)`.
+- **Body**: `text-[17px] leading-[1.7] text-muted` (16px in dense lists).
+- **Labels / meta**: `font-mono text-xs uppercase tracking-[0.08em] text-subtle`.
+- **Company / org names**: `font-display italic text-lg text-accent`.
 
 ---
 
-## Skill / tech chip
+## Layout
 
-```tsx
-<span
-  className="font-body text-xs font-medium text-sepia/80 px-3 py-1.5 rounded-sm border"
-  style={{ borderColor: "rgba(44, 26, 14, 0.18)", backgroundColor: "rgba(44, 26, 14, 0.04)" }}
->
-  Skill Name
-</span>
-```
+- Single scrolling page, sections in this order: `home` → `about` → `route` → `projects` → `contact`, then the footer.
+- Section ids are nav targets (`NAV_ITEMS` in `components/NavBar.tsx`). Don't rename them.
+- Wrap section content in `.container-page` (max 1200px, fluid side padding).
+- Sections are separated by a `border-t border-line`; alternate backgrounds `ink` / `ink-alt`.
+- Vertical rhythm: `py-24 md:py-28` per section.
+- Columns use `flex flex-wrap` with flex-basis (e.g. `flex-[1_1_480px]`) or CSS grid, so they stack on phones without extra breakpoints.
 
 ---
 
-## CTA buttons (hero)
+## Components
 
-```tsx
-{/* Primary */}
-<Link className="px-6 py-2.5 bg-sepia text-parchment font-display text-sm tracking-wide rounded-sm hover:bg-sepia/80 transition-colors cursor-pointer" ...>
-  Label
-</Link>
+| Component | Purpose |
+|---|---|
+| `Logo` | Night Skyline mark. Paints with `currentColor`; pass `title` only when it's not next to the visible name. |
+| `SectionHeading` | Numbered stop + section title. `titleClassName` overrides size (Contact uses a larger one). |
+| `SkillChips` / `TechTags` (`Tags.tsx`) | Rounded skill chips (About) vs. small mono tags (Route, Projects). |
+| `Reveal` (`PageTransition.tsx`) | Fade-up on scroll for text blocks. |
+| `Appear` | Slightly larger fade-up for cards/images. |
+| `MotionProvider` | Global `MotionConfig reducedMotion="user"`. Already in the layout. |
 
-{/* Secondary / outline */}
-<Link className="px-6 py-2.5 border border-sepia/30 text-sepia font-display text-sm tracking-wide rounded-sm hover:bg-sepia/5 transition-colors cursor-pointer" ...>
-  Label
-</Link>
-```
+**Buttons**
+- Primary: `min-h-[48px] rounded-md bg-accent px-6 text-[15px] font-semibold text-ink hover:opacity-90`
+- Secondary: `min-h-[48px] rounded-md border border-line-strong px-6 text-[15px] font-medium text-cream hover:border-subtle`
 
----
-
-## Icon links
-
-```tsx
-<BsGithub size={24} className="transition-transform hover:-translate-y-1 cursor-pointer text-sepia/60 hover:text-sepia" />
-```
+**Icons**: Lucide via `react-icons/lu` (`LuGithub`, `LuLinkedin`, `LuArrowUpRight`). Icon-only links need `aria-label`; icons get `aria-hidden`.
 
 ---
 
-## Animation wrappers
+## Editing content
 
-Do not add raw Framer Motion to section components. Use these:
-
-- **`<Appear>`** (`components/Appear.tsx`) — page-lift on scroll: `rotateX -5° → 0°, y 28px → 0, opacity 0 → 1`. Wraps project cards and multi-element sections.
-- **`<Reveal>`** from `components/PageTransition.tsx` — subtler lift from above (`rotateX 4° → 0°`). Wraps individual section headings and text blocks.
-- **`<NotebookPage>`** (`components/NotebookPage.tsx`) — page-sheet animation: slight rotation + fade on viewport entry. Wraps entire section content blocks in `page.tsx`.
-
----
-
-## Project cards
-
-Projects with `image: string` use `<Image>` with `rounded-sm` and an inline box-shadow (`2px 4px 14px rgba(44, 26, 14, 0.15)`).
-
-Projects with `image: null` use `<StyledProjectCard>` — a styled div with the project name in large Playfair Display + tech chips on a lightly tinted parchment background.
-
-The `projects` array is in `components/ProjectsSection.tsx`. Add new projects at the top if they're more recent.
-
-```ts
-{
-  name: "Project Name",
-  description: "One or two impactful sentences.",
-  image: "/public-image.png", // or null for styled card
-  tech: ["Next.js", "FastAPI"],  // shown when image === null
-  github: "https://github.com/crosve/repo",
-  link: "https://deployed-url.com",
-}
-```
+- **Skills**: `skillGroups` at the top of `components/AboutSection.tsx`.
+- **Experience / education**: `stops` at the top of `components/MyExperiences.tsx`, newest first. `kind` is `upcoming` (dashed, "Incoming"), `current` ("You are here"), `work` (filled) or `school` (hollow). Line segments touching an upcoming stop are drawn dashed automatically.
+- **Projects** (`components/ProjectsSection.tsx`): `lead` (full-width card with a highlights column — currently Riptide), `featured` (two text cards), and `projects` (2-column screenshot grid; images in `/public`, 16:10 crop from the top). Delete a project's image from `/public` when you remove the project.
+- **Contact details / links**: `lib/site.ts` (email, GitHub, LinkedIn) — used by the hero, contact section and metadata.
+- **Field notes**: `fieldNotes` in `components/HeroSection.tsx` — keep values to one short line.
+- **Favicon / app icons**: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` are all the Night Skyline mark; regenerate them together if the logo changes.
 
 ---
 
-## Adding a new skill
+## Animation
 
-Edit the `skills` array in `components/AboutSection.tsx`:
-```ts
-{ skill: "New Skill" }
-```
+The site uses six chosen motions (demos on the canvas "Animations" page). Hover lift/zoom micro-interactions were deliberately **not** chosen — keep hovers to simple color/opacity transitions.
+
+| Motion | Where | Implementation |
+|---|---|---|
+| Masked name reveal | Hero `h1`, on load | `NameLine` in `HeroSection.tsx` — each line slides up from an overflow-hidden mask; the period pops in last |
+| Logo lights on | Nav logo, on load | `<Logo animated />` — CSS classes `logo-moon` / `logo-building` / `logo-light` in `globals.css` |
+| Night sky | Hero background | `NightSky.tsx` — fixed star positions kept off the text; only edge stars on phones |
+| Station arrival | Every `SectionHeading` | Number circle fills, label slides in, title rises (on scroll) |
+| Route draws in | `RouteTrack.tsx` | Per stop: line draws down, stop pops, line continues (on scroll) |
+| Compounding counter | About quote | `CompoundingCounter.tsx` — 1.01ⁿ counts 0 → 365 once; final value on the server |
+
+Rules:
+- For anything else, use `<Reveal>` / `<Appear>`; don't add raw Framer Motion to sections.
+- Don't wrap a `SectionHeading` inside a `<Reveal>` — it animates itself.
+- Motion is subtle: 12–24px moves, 0.35–0.9s, `once: true`, stagger ≤ 0.15s per step.
+- Reduced motion: Framer animations are handled globally by `MotionProvider` (transforms skipped). CSS animations need their own `@media (prefers-reduced-motion: reduce)` rule. JS-driven motion (the counter) must check `useReducedMotion()` and show the final state.
+- Never render different markup on server vs client based on `useReducedMotion()` — hydration leaves content stuck invisible.
+- When animating scale on an element that's centered with `-translate-x-1/2`, animate an inner element instead (Framer's transform replaces Tailwind's).
 
 ---
 
-## Adding a new nav item
+## Accessibility checklist
 
-Edit `NAV_ITEMS` in `components/NavBar.tsx` and ensure the target section has a matching `id`:
-```ts
-{ label: "Section", page: "section-id" }
-```
+- Text contrast ≥ 4.5:1 (`subtle` is the floor; never use `faint` for text).
+- Touch targets ≥ 44px (`min-h-[44px]` on text links, 48px buttons).
+- Visible focus ring is global (`:focus-visible` in `styles/globals.css`) — don't remove outlines.
+- Real `<a>` / `<button>` elements only; decorative SVG and route markers are `aria-hidden`.
 
 ---
 
 ## What NOT to do
 
-- No blue, purple, or bright accent colors — palette is sepia/coffee/parchment only.
-- No sans-serif fonts — every text element uses `font-display` or `font-body`.
-- No dark mode — `dark:` classes should not appear anywhere.
-- Don't add inline `background-color` to `body` or override the CSS gradient stains in `globals.css`.
-- Don't change section `id` attributes — they are nav scroll targets.
-- Don't remove `<Appear>` / `<Reveal>` / `<NotebookPage>` wrappers from existing sections.
-- Don't split components into subdirectories — keep everything flat in `components/`.
-- Don't use `rounded-xl` — the notebook aesthetic uses `rounded-sm` or no rounding.
+- No second accent color, gradients, glows or glassmorphism.
+- No light mode — the site is dark-only (`colorScheme: "dark"`).
+- No emoji as icons.
+- Don't hard-code hex values in components; use the tokens (exception: inline `style` gradients, which can't read `theme()` — comment the token name).
+- Don't rename section ids or split components into subdirectories (`components/` stays flat).

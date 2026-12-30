@@ -1,92 +1,83 @@
-import React from "react";
+import CompoundingCounter from "./CompoundingCounter";
 import { Reveal } from "./PageTransition";
+import SectionHeading from "./SectionHeading";
+import { SkillChips } from "./Tags";
 
-const skills = [
-  { skill: "Python" },
-  { skill: "JavaScript" },
-  { skill: "TypeScript" },
-  { skill: "Go" },
-  { skill: "C++" },
-  { skill: "Java" },
-  { skill: "React" },
-  { skill: "Next.js" },
-  { skill: "Express.js" },
-  { skill: "Nest.js" },
-  { skill: "Flask" },
-  { skill: "FastAPI" },
-  { skill: "ActiveMQ" },
-  { skill: "Docker" },
-  { skill: "Linux" },
-  { skill: "Nginx" },
-  { skill: "Apache Solr" },
-  { skill: "PostgreSQL" },
-  { skill: "MySQL" },
-  { skill: "MongoDB" },
-  { skill: "Redis" },
-  { skill: "AWS" },
+// Add or reorder skills here. Mirrors the Technical Skills section of the resume.
+const skillGroups: { title: string; skills: string[] }[] = [
+  {
+    title: "Languages",
+    skills: ["Python", "TypeScript", "JavaScript", "Go", "C++", "Java", "SQL"],
+  },
+  {
+    title: "Frameworks",
+    skills: ["React", "Next.js", "Express.js", "NestJS", "FastAPI", "Flask", "Prisma"],
+  },
+  {
+    title: "Databases",
+    skills: ["PostgreSQL", "pgvector", "MySQL", "MongoDB", "Redis"],
+  },
+  {
+    title: "Cloud & Tools",
+    skills: [
+      "AWS",
+      "Docker",
+      "Linux",
+      "Nginx",
+      "GitHub Actions",
+      "BullMQ",
+      "ActiveMQ",
+      "Apache Solr",
+      "Git",
+    ],
+  },
 ];
 
-const AboutSection = () => {
+export default function AboutSection() {
   return (
-    <div className="flex flex-col space-y-8 md:space-x-10 md:space-y-0 md:flex-row md:text-left py-2">
-        <div className="md:w-1/2">
+    <section id="about" className="border-t border-line">
+      <div className="container-page flex flex-wrap gap-16 py-24 md:py-28">
+        <div className="min-w-0 flex-[1_1_480px]">
+          <SectionHeading number={1} label="About" title="Get to know me" className="mb-8" />
+          <Reveal delay={0.3} className="space-y-5 text-[17px] leading-[1.7] text-muted">
+            <p>
+              Hi — I’m Crosve, a highly ambitious, self-motivated software engineer based in New
+              York City.
+            </p>
+            <p>
+              I graduated from Hunter College in 2025 with a BA in Computer Science and a Minor in
+              Mathematics, and I’m now pursuing my MS in Computer Science at NYU, graduating
+              December 2027.
+            </p>
+            <p>
+              When I’m not coding, you’ll find me running through the streets of NYC or hunting for
+              the city’s best coffee shops — a future blog is definitely in the works.
+            </p>
+          </Reveal>
           <Reveal>
-            <h3 className="font-display text-xl font-semibold text-sepia mb-5">
-              Get to know me
-            </h3>
-            <div className="space-y-4 font-body text-sepia/75 leading-relaxed text-[0.95rem]">
-              <p>
-                Hi — I&#39;m Crosve, a{" "}
-                <span className="font-semibold text-sepia">highly ambitious</span>,{" "}
-                <span className="font-semibold text-sepia">self-motivated</span> software
-                engineer based in New York City.
-              </p>
-              <p>
-                I graduated from Hunter College in 2025 with a BA in Computer
-                Science and a Minor in Mathematics, and I&#39;m currently pursuing
-                my MS in Computer Science at NYU (Dec 2027). By day I&#39;m a
-                Software + AI Engineer at{" "}
-                <span className="font-semibold text-sepia">Blitz Corp</span>,
-                building distributed systems and AI agent tooling.
-              </p>
-              <p>
-                When I&#39;m not coding, you&#39;ll find me running through the
-                streets of NYC or hunting for the best coffee shops the city has
-                to offer — a future blog is definitely in the works.
-              </p>
-              <p className="italic">
-                Growth is a privilege I never want to take for granted.{" "}
-                <span className="not-italic font-semibold text-sepia">
-                  One percent better, every day.
-                </span>
-              </p>
-            </div>
+            <figure className="mt-9 border-t border-line pt-6">
+              <blockquote className="font-display text-[26px] italic leading-[1.35] text-cream">
+                “Growth is a privilege I never want to take for granted. One percent better, every
+                day.”
+              </blockquote>
+              <figcaption>
+                <CompoundingCounter />
+              </figcaption>
+            </figure>
           </Reveal>
         </div>
 
-        <div className="md:w-1/2">
-          <Reveal>
-            <h3 className="font-display text-xl font-semibold text-sepia mb-5">
-              Skills & Tools
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {skills.map((item, idx) => (
-                <span
-                  key={idx}
-                  className="font-body text-xs font-medium text-sepia/80 px-3 py-1.5 rounded-sm border"
-                  style={{
-                    borderColor: "rgba(44, 26, 14, 0.18)",
-                    backgroundColor: "rgba(44, 26, 14, 0.04)",
-                  }}
-                >
-                  {item.skill}
-                </span>
-              ))}
+        <Reveal delay={0.1} className="flex min-w-0 flex-[1_1_420px] flex-col gap-8 pt-2">
+          {skillGroups.map((group) => (
+            <div key={group.title}>
+              <h3 className="mb-3.5 font-mono text-xs font-medium uppercase tracking-[0.08em] text-subtle">
+                {group.title}
+              </h3>
+              <SkillChips items={group.skills} />
             </div>
-          </Reveal>
-        </div>
+          ))}
+        </Reveal>
       </div>
+    </section>
   );
-};
-
-export default AboutSection;
+}

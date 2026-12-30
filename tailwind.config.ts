@@ -8,31 +8,29 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // "Night Line" palette — see .claude/skills/design.md
       colors: {
-        parchment: "#EDE0C4",
-        sepia: "#2C1A0E",
-        "sepia-muted": "#6B5042",
-        coffee: "#8B6344",
-        "coffee-light": "#C4A882",
+        ink: "#0F0E0C", // page background
+        "ink-alt": "#131210", // alternate section background
+        surface: "#171512", // cards
+        raised: "#1E1B17", // chips, image placeholders
+        rule: "#221F1A", // notebook ruling
+        line: "#2E2A24", // borders, dividers
+        "line-strong": "#3A352D", // secondary button border
+        cream: "#EEE7DA", // primary text
+        "cream-soft": "#D9D1C3", // chip text
+        muted: "#B3AA9B", // body copy
+        subtle: "#8A8274", // labels, dates, meta
+        faint: "#5E574B", // decorative bullets only (not for text)
+        accent: "#EEE7DA", // "Bone & Ink": accent = cream. Change here to recolor CTAs, stops, badges.
       },
       fontFamily: {
-        display: ['"Playfair Display"', "Georgia", "serif"],
-        body: ["Lora", "Georgia", "serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
-      animation: {
-        bounceOnce: "bounceOnce 0.8s ease-out",
-        marquee: "marquee 25s linear infinite",
-      },
-      keyframes: {
-        bounceOnce: {
-          "0%": { transform: "scale(0.8) translateY(10px)", opacity: "0" },
-          "60%": { transform: "scale(1.05) translateY(-5px)", opacity: "1" },
-          "100%": { transform: "scale(1) translateY(0)" },
-        },
-        marquee: {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" },
-        },
+      maxWidth: {
+        page: "1200px",
       },
     },
   },

@@ -1,48 +1,27 @@
 "use client";
-import React, { useEffect, useRef, ReactNode } from "react";
-import { motion, useAnimation } from "framer-motion";
+import { ReactNode } from "react";
+import { motion } from "framer-motion";
 
 interface Props {
-  offset?: string;
   children?: ReactNode;
+  delay?: number;
+  className?: string;
 }
 
-export default function Appear({ children, offset = "0px" }: Props) {
-  const controls = useAnimation();
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            controls.start({
-              y: 0,
-              opacity: 1,
-              rotateX: 0,
-              transition: { duration: 0.75, ease: [0.215, 0.61, 0.355, 1] },
-            });
-          }
-        });
-      },
-      { rootMargin: offset }
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-  }, [ref, controls, offset]);
-
+/**
+ * Slightly larger fade-up for cards and images.
+ * Reduced motion is handled globally by <MotionProvider> (fade only, no slide).
+ */
+export default function Appear({ children, delay = 0, className }: Props) {
   return (
-    <div style={{ perspective: "700px" }}>
-      <motion.div
-        ref={ref}
-        initial={{ y: 28, opacity: 0, rotateX: -5 }}
-        animate={controls}
-        className="relative"
-      >
-        {children}
-      </motion.div>
-    </div>
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.6, delay, ease: [0.215, 0.61, 0.355, 1] }}
+    >
+      {children}
+    </motion.div>
   );
 }

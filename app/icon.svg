@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="22" fill="#0F0E0C"/>
+  <g transform="translate(10 10) scale(0.8)">
+    <mask id="moon"><rect width="100" height="100" fill="white"/><circle cx="40" cy="46" r="16" fill="black"/></mask>
+    <circle cx="30" cy="50" r="20" fill="#EEE7DA" mask="url(#moon)"/>
+    <path d="M56 88 V44 H62 V30 H66 V12 H68 V30 H72 V44 H78 V80 H92 V88 Z" fill="#EEE7DA"/>
+  </g>
+</svg>
