@@ -1,87 +1,43 @@
-"use client";
-import React, { useState } from "react";
-import { Link } from "react-scroll/modules";
-import { IoMdMenu, IoMdClose } from "react-icons/io";
-import { Reveal } from "./PageTransition";
+import { SITE } from "@/lib/site";
+import Logo from "./Logo";
 
 interface NavItem {
   label: string;
-  page: string;
+  href: string;
 }
 
-const NAV_ITEMS: Array<NavItem> = [
-  { label: "Home", page: "home" },
-  { label: "About", page: "about" },
-  { label: "Experience", page: "experience" },
-  { label: "Projects", page: "projects" },
+// Each href must match a section id on the home page.
+const NAV_ITEMS: NavItem[] = [
+  { label: "About", href: "#about" },
+  { label: "Route", href: "#route" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
 ];
 
-const reloadPage = () => {
-  window.location.reload();
-};
-
-export default function Navbar() {
-  const [navbar, setNavbar] = useState(false);
+export default function NavBar() {
   return (
-    <header
-      className="w-full mx-auto px-4 sm:px-20 fixed top-0 z-50"
-      style={{
-        backgroundColor: "rgba(237, 224, 196, 0.92)",
-        backdropFilter: "blur(6px)",
-        borderBottom: "1px solid rgba(44, 26, 14, 0.10)",
-        boxShadow: "0 1px 8px rgba(44, 26, 14, 0.06)",
-      }}
-    >
-      <Reveal>
-        <div className="justify-between md:items-center md:flex">
-          <div>
-            <div className="flex items-center justify-between py-3 md:py-4 md:block">
-              <Link to="home" className="cursor-pointer">
-                <h1
-                  onClick={reloadPage}
-                  className="font-display text-xl font-bold text-sepia cursor-pointer tracking-wide"
-                >
-                  Crosve Lucero
-                </h1>
-              </Link>
-              <div className="md:hidden">
-                <button
-                  className="p-2 text-sepia rounded-md"
-                  onClick={() => setNavbar(!navbar)}
-                >
-                  {navbar ? <IoMdClose size={26} /> : <IoMdMenu size={26} />}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <div
-              className={`flex-1 justify-self-center pb-3 mt-8 md:block md:pb-0 md:mt-0 ${
-                navbar ? "block" : "hidden"
-              }`}
-            >
-              <div className="items-center justify-center space-y-6 md:flex md:space-x-8 md:space-y-0">
-                {NAV_ITEMS.map((item, idx) => (
-                  <Link
-                    key={idx}
-                    to={item.page}
-                    className="block lg:inline-block font-display text-sm tracking-widest uppercase text-sepia/50 cursor-pointer text-center hover:text-sepia transition-colors"
-                    activeClass="!text-sepia"
-                    spy={true}
-                    smooth={true}
-                    offset={-100}
-                    duration={500}
-                    onClick={() => setNavbar(false)}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </Reveal>
+    <header className="sticky top-0 z-50 border-b border-line bg-ink/90 backdrop-blur-md">
+      <nav
+        aria-label="Primary"
+        className="container-page flex min-h-[72px] flex-wrap items-center justify-between gap-x-3"
+      >
+        <a href="#home" className="inline-flex min-h-[44px] items-center gap-3 text-cream">
+          <Logo size={34} animated />
+          <span className="font-display text-[21px] font-semibold">{SITE.name}</span>
+        </a>
+        <ul className="-mr-3 flex flex-wrap items-center">
+          {NAV_ITEMS.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                className="inline-flex p-3 font-mono text-[13px] text-muted transition-colors duration-200 hover:text-cream"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }
