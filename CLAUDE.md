@@ -6,7 +6,7 @@ Personal portfolio site for Crosve Lucero, an MS Computer Science student at NYU
 
 - **Framework**: Next.js 14 (App Router) + TypeScript
 - **Styling**: Tailwind CSS with custom "Night Line" tokens (dark-only)
-- **Fonts**: Playfair Display, Inter, JetBrains Mono via `next/font/google`
+- **Fonts**: Playfair Display, Inter, JetBrains Mono — self-hosted in `app/fonts/` via `next/font/local` (don't switch back to `next/font/google`: its build-time download made Vercel builds flaky)
 - **Animations**: Framer Motion (`Reveal`, `Appear`, global `MotionProvider`)
 - **Icons**: `react-icons` (Lucide set, `react-icons/lu`)
 

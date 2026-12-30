@@ -41,7 +41,9 @@ Keep it simple: one accent, generous spacing, hairline borders, no gradients or 
 
 ---
 
-## Typography (loaded with `next/font` in `app/layout.tsx`)
+## Typography (self-hosted in `app/fonts/`, loaded with `next/font/local` in `app/layout.tsx`)
+
+The font files are latin variable subsets from Google Fonts (SIL OFL 1.1; licenses alongside). To add a weight outside 400–700 (500–700 for Playfair), download a new file — don't reintroduce `next/font/google`.
 
 | Class | Font | Use |
 |---|---|---|

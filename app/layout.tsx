@@ -1,26 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import MotionProvider from "@/components/MotionProvider";
 import { SITE, siteUrl } from "@/lib/site";
 import "../styles/globals.css";
 
-const display = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
+// Fonts are self-hosted (app/fonts, latin variable subsets from Google Fonts, SIL OFL 1.1)
+// so builds never depend on fetching from Google at build time.
+const display = localFont({
+  src: [
+    { path: "./fonts/PlayfairDisplay-Variable.woff2", weight: "500 700", style: "normal" },
+    { path: "./fonts/PlayfairDisplay-Italic-Variable.woff2", weight: "500 700", style: "italic" },
+  ],
   variable: "--font-display",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const sans = Inter({
-  subsets: ["latin"],
+const sans = localFont({
+  src: "./fonts/Inter-Variable.woff2",
+  weight: "400 700",
   variable: "--font-sans",
   display: "swap",
 });
 
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+const mono = localFont({
+  src: "./fonts/JetBrainsMono-Variable.woff2",
+  weight: "400 700",
   variable: "--font-mono",
   display: "swap",
 });
