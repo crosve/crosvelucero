@@ -2,7 +2,7 @@
 
 Use this whenever making a UI change to the portfolio: new sections, component updates, layout tweaks, or visual polish. It documents the design language so updates stay consistent.
 
-Mockups live on the "Portfolio dark redesign" design canvas (Homepage, Accent colors, Logos pages).
+Mockups live on the "Portfolio dark redesign" design canvas (Homepage, Accent colors, Logos, Animations pages).
 
 ---
 
@@ -85,7 +85,7 @@ Patterns:
 - Primary: `min-h-[48px] rounded-md bg-accent px-6 text-[15px] font-semibold text-ink hover:opacity-90`
 - Secondary: `min-h-[48px] rounded-md border border-line-strong px-6 text-[15px] font-medium text-cream hover:border-subtle`
 
-**Icons**: Lucide via `react-icons/lu` (`LuGithub`, `LuLinkedin`, `LuArrowUpRight`). Icon-only links need `aria-label`; icons get `aria-hidden`.
+**Icons**: Lucide via `react-icons/lu` (`LuGithub`, `LuLinkedin`, `LuMail`, `LuArrowUpRight`). Icon-only links need `aria-label`; icons get `aria-hidden`.
 
 ---
 
@@ -97,6 +97,7 @@ Patterns:
 - **Contact details / links**: `lib/site.ts` (email, GitHub, LinkedIn) — used by the hero, contact section and metadata.
 - **Field notes**: `fieldNotes` in `components/HeroSection.tsx` — keep values to one short line.
 - **Favicon / app icons**: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` are all the Night Skyline mark; regenerate them together if the logo changes.
+- **Link preview**: `app/opengraph-image.png` and `app/twitter-image.png` (1200×630, with `.alt.txt`) show the name, NYU line and route. Regenerate both if the hero copy or roles change.
 
 ---
 
@@ -137,5 +138,5 @@ Rules:
 - No second accent color, gradients, glows or glassmorphism.
 - No light mode — the site is dark-only (`colorScheme: "dark"`).
 - No emoji as icons.
-- Don't hard-code hex values in components; use the tokens (exception: inline `style` gradients, which can't read `theme()` — comment the token name).
+- Don't hard-code hex values in components; use the tokens (exceptions: inline `style` values and `viewport.themeColor`, which can't read `theme()` — comment the token name).
 - Don't rename section ids or split components into subdirectories (`components/` stays flat).
